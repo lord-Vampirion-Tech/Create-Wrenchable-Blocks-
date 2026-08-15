@@ -1,0 +1,41 @@
+modLoader="javafml"
+loaderVersion="${loader_version_range}"
+license="${mod_license}"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+credits="Created and developed by Zif_Tech"
+authors="Zif_Tech"
+description='''
+Allows the Create Wrench to pick up additional blocks through a configurable JSON system.
+
+Features:
+- Configurable block lists
+- Individual block IDs
+- Block Tags
+- @namespace support for automatically including all blocks from a mod
+- Block exclusions
+- No KubeJS or datapacks required
+'''
+
+[[dependencies.${mod_id}]]
+modId="neoforge"
+type="required"
+versionRange="[${neo_version},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="minecraft"
+type="required"
+versionRange="${minecraft_version_range}"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="create"
+type="required"
+ordering="NONE"
+side="BOTH"
