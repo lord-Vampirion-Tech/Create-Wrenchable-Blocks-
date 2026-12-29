@@ -181,8 +181,8 @@ public final class WrenchPickupConfig {
                     List<String> modBlocks = ModBlockCollector.getBlocksFromMod(modId);
                     for (String blockId : modBlocks) {
                         if (seen.add(blockId)) {
-                            result.add(blockId);
-                            LOGGER.info("Added block '{}' from mod '{}' via @{} reference", blockId, modId, modId);
+                            addOptionalEntry(result, blockId);
+                            LOGGER.info("Added optional block '{}' from mod '{}' via @{} reference", blockId, modId, modId);
                         }
                     }
                 }
@@ -194,9 +194,20 @@ public final class WrenchPickupConfig {
             if (!looksLikeTagEntry(value))
                 LOGGER.warn( "Entry '{}' in '{}' does not look like a block/tag id. It will still be written so Minecraft can report the exact tag error.", value, key );
 
-            result.add(value);
+            addOptionalEntry(result, value);
         }
         return result;
+    }
+
+    /**
+     * Writes an optional tag entry so missing blocks or nested tags from
+     * other mods do not prevent the entire wrench_pickup tag from loading.
+     */
+    private static void addOptionalEntry(JsonArray result, String id) {
+        JsonObject entry = new JsonObject();
+        entry.addProperty("id", id);
+        entry.addProperty("required", false);
+        result.add(entry);
     }
 
     private static boolean looksLikeTagEntry(String value) {
